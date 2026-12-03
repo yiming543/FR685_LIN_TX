@@ -1,0 +1,17 @@
+# ninja log v7
+461	8122	8179696192556169	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/device_config.c.p1	5977573dc2574460
+49	8309	8179696188433475	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/LED.c.p1	4f148fe2e34d1156
+88	8804	8179696188836164	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/SWITCH.c.p1	297c15f12a6b0498
+18	8829	8179696188123450	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/BOARD.c.p1	82d0dc2f49c81758
+373	9412	8179696191666192	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/LINDrivers/lin_master.c.p1	54692d5b8ba649e3
+286	9424	8179696190856161	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/LINDrivers/lin_app.c.p1	ad3588b19521a628
+122	9435	8179696189156200	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/Warning_ignored.c.p1	124318c8c08461ae
+214	9714	8179696190086164	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/main.c.p1	71a1fea7e4c281d3
+919	9962	8179696197185856	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/pin_manager.c.p1	e84931ce7b3edca8
+542	10031	8179696193361111	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/eusart.c.p1	ca04948f042a039e
+799	10136	8179696196045864	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/mcc.c.p1	11477e018efd94d0
+611	10184	8179696194062927	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/interrupt_manager.c.p1	bb2581b5395d2139
+1012	10325	8179696198105882	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/tmr0.c.p1	37d312d14b54ce72
+1110	10357	8179696199113598	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/mcc_generated_files/tmr2.c.p1	b9d36ee11f1d493b
+8132	12868	8179696269327255	CMakeFiles/FR752_TX_V03_default_default_XC8_compile.dir/D_/yiming/00work/FR752_LIN_TX_V03.X/timer.c.p1	f6e31166c9d363fb
+12868	24471	8179696316625689	D:/yiming/00work/FR752_LIN_TX_V03.X/out/FR752_LIN_TX_V03/default.elf	809c40d8975ff651
