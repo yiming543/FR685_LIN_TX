@@ -17,41 +17,48 @@
   Version    :  2.00
 */
 
-//20260916 FR685_TX_V01 CS:8C9D
-//重新量測ford F150-XLT信號
-//mode:
-//00:off
-//01:park
-//02:auto
-//03:lobeam
-//control:
-//00:night P
-//01:night N
-//02:day P
-//03:day N
-//led off:1-off 0-on
-//hibeam 1:on 0-off
-//NO.	B0	B1	B2	B3	B4	B5	B6	B7	mode	  DAY/night	N/P	近燈	晝行(大亮)	行車=晝行(小亮)
-//1	  24	08	31	00	04	B0	88	BE	OFF	    NIGHT	    P		
-//2	  24	08	71	00	07	B0	88	BE	OFF	    NIGHT	    N		      DRL
-//3	  24	08	29	00	04	B0	A3	BE	OFF	    DAY	      P		      
-//4	  24	08	69	00	04	B0	99	BE	OFF	    DAY	      N		      DRL
-//5	  24	08	32	00	07	B0	88	BE	POS	    NIGHT	    P		                  POS
-//6	  24	08	72	00	07	B0	88	BE	POS	    NIGHT	    N		      DRL
-//7	  24	08	2A	00	07	B0	A2	BE	POS	    DAY	      P		                  POS
-//8	  24	08	6A	00	07	B0	A3	BE	POS	    DAY	      N		      DRL
-//9	  24	08	B4	00	0F	B0	74	BE	AUTO	  NIGHT	    P	  近燈	            POS
-//10	24	08	B4	00	0F	B0	74	BE	AUTO	  NIGHT	    N	  近燈	            POS
-//11	24	08	2C	00	04	B0	8C	BE	AUTO	  DAY	      P		
-//12	24	08	6C	00	04	B0	9E	BE	AUTO	  DAY	      N		      DRL
-//13	24	08	33	00	0F	B0	88	BE	LOBEAM	NIGHT	    P	  近燈	            POS
-//14	24	08	33	00	0F	B0	88	BE	LOBEAM	NIGHT	    N	  近燈	            POS
-//15	24	08	2B	00	0F	B0	99	BE	LOBEAM	DAY	      P	  近燈	            POS
-//16	24	08	2B	00	0F	B0	99	BE	LOBEAM	DAY	      N	  近燈	            POS
-//17	11	09	34	00	07	90	B3	BE	unlock					
-//18	01	08	34	00	04	90	B3	3E	lock					
-//19	31	08	34	00	04	B0	87	BE	LED OFF					
-
+// 20260916 FR685_TX_V01 CS:8C9D
+// 重新量測ford F150-XLT信號
+// mode:
+// 00:off
+// 01:park
+// 02:auto
+// 03:lobeam
+// control:
+// 00:night P
+// 01:night N
+// 02:day P
+// 03:day N
+// led off:1-off 0-on
+// hibeam 1:on 0-off
+// NO.	B0	B1	B2	B3	B4	B5	B6	B7	mode
+// DAY/night	N/P	近燈	晝行(大亮)	行車=晝行(小亮) 1	  24
+// 08	31	00	04	B0	88	BE	OFF	    NIGHT
+// P 2	  24	08	71	00	07	B0	88	BE	OFF
+// NIGHT	    N		      DRL 3	  24	08	29	00
+// 04	B0	A3	BE	OFF	    DAY	      P 4	  24	08
+// 69	00	04	B0	99	BE	OFF	    DAY	      N
+// DRL 5	  24	08	32	00	07	B0	88	BE
+// POS	    NIGHT	    P		                  POS 6	  24	08
+// 72	00	07	B0	88	BE	POS	    NIGHT	    N
+// DRL 7	  24	08	2A	00	07	B0	A2	BE
+// POS	    DAY	      P		                  POS 8	  24	08	6A
+// 00	07	B0	A3	BE	POS	    DAY	      N DRL 9	  24
+// 08	B4	00	0F	B0	74	BE	AUTO	  NIGHT	    P
+// 近燈	            POS 10	24	08	B4	00	0F	B0
+// 74	BE	AUTO	  NIGHT	    N	  近燈	            POS 11	24
+// 08	2C	00	04	B0	8C	BE	AUTO	  DAY	      P
+// 12	24	08	6C	00	04	B0	9E	BE	AUTO
+// DAY	      N		      DRL 13	24	08	33	00	0F
+// B0	88	BE	LOBEAM	NIGHT	    P	  近燈	            POS 14
+// 24	08	33	00	0F	B0	88	BE	LOBEAM	NIGHT
+// N	  近燈	            POS 15	24	08	2B	00	0F
+// B0	99	BE	LOBEAM	DAY	      P	  近燈	            POS 16
+// 24	08	2B	00	0F	B0	99	BE	LOBEAM	DAY
+// N	  近燈	            POS 17	11	09	34	00	07
+// 90	B3	BE	unlock 18	01	08	34	00	04
+// 90	B3	3E	lock 19	31	08	34	00	04	B0
+// 87	BE	LED OFF
 
 #include "mcc_generated_files/mcc.h"
 
@@ -177,7 +184,8 @@ void CheckSwitch(void) {
   }
 
   if (fKey.led_off == 1) {
-  //19	31	08	34	00	04	B0	87	BE	LED OFF	
+    // 19	31	08	34	00	04	B0	87	BE
+    // LED OFF
     SW_STATE_Data[0] = 0x31;
     SW_STATE_Data[1] = 0x08;
     SW_STATE_Data[2] = 0x34;
@@ -188,7 +196,8 @@ void CheckSwitch(void) {
     SW_STATE_Data[7] = 0xBE;
   } else {
     if ((fKey.mode == mode_off) && (fKey.control == control_night_P)) {
-      ///1	  24	08	31	00	04	B0	88	BE	OFF	    NIGHT	    P		
+      /// 1	  24	08	31	00	04	B0	88	BE
+      /// OFF	    NIGHT	    P
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x31;
@@ -198,7 +207,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x88;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_off) && (fKey.control == control_night_N)) {
-      //2	  24	08	71	00	07	B0	88	BE	OFF	    NIGHT	    N		      DRL
+      // 2	  24	08	71	00	07	B0	88	BE
+      // OFF	    NIGHT	    N		      DRL
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x71;
@@ -208,7 +218,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x88;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_off) && (fKey.control == control_day_P)) {
-      ///3	  24	08	29	00	04	B0	A3	BE	OFF	    DAY	      P		  
+      /// 3	  24	08	29	00	04	B0	A3	BE
+      /// OFF	    DAY	      P
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x29;
@@ -218,7 +229,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0xA3;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_off) && (fKey.control == control_day_N)) {
-      //4	  24	08	69	00	04	B0	99	BE	OFF	    DAY	      N		      DRL
+      // 4	  24	08	69	00	04	B0	99	BE
+      // OFF	    DAY	      N		      DRL
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x69;
@@ -229,7 +241,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_parking) &&
                (fKey.control == control_night_P)) {
-      //5	  24	08	32	00	07	B0	88	BE	POS	    NIGHT	    P		                  POS
+      // 5	  24	08	32	00	07	B0	88	BE
+      // POS	    NIGHT	    P		                  POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x32;
@@ -240,7 +253,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_parking) &&
                (fKey.control == control_night_N)) {
-      //6	  24	08	72	00	07	B0	88	BE	POS	    NIGHT	    N		      DRL
+      // 6	  24	08	72	00	07	B0	88	BE
+      // POS	    NIGHT	    N		      DRL
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x72;
@@ -250,7 +264,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x88;
       SW_STATE_Data[7] = 0xBF;
     } else if ((fKey.mode == mode_parking) && (fKey.control == control_day_P)) {
-      //7	  24	08	2A	00	07	B0	A2	BE	POS	    DAY	      P		                  POS
+      // 7	  24	08	2A	00	07	B0	A2	BE
+      // POS	    DAY	      P		                  POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x2A;
@@ -260,7 +275,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0xA2;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_parking) && (fKey.control == control_day_N)) {
-      //8	  24	08	6A	00	07	B0	A3	BE	POS	    DAY	      N		      DRL
+      // 8	  24	08	6A	00	07	B0	A3	BE
+      // POS	    DAY	      N		      DRL
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x6A;
@@ -270,7 +286,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0xA3;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_auto) && (fKey.control == control_night_P)) {
-      //9	  24	08	B4	00	0F	B0	74	BE	AUTO	  NIGHT	    P	  近燈	            POS
+      // 9	  24	08	B4	00	0F	B0	74	BE
+      // AUTO	  NIGHT	    P	  近燈	            POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0xB4;
@@ -280,7 +297,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x74;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_auto) && (fKey.control == control_night_N)) {
-      //10	24	08	B4	00	0F	B0	74	BE	AUTO	  NIGHT	    N	  近燈	            POS
+      // 10	24	08	B4	00	0F	B0	74	BE
+      // AUTO	  NIGHT	    N	  近燈	            POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0xB4;
@@ -290,7 +308,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x74;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_auto) && (fKey.control == control_day_P)) {
-      //11	24	08	2C	00	04	B0	8C	BE	AUTO	  DAY	      P		
+      // 11	24	08	2C	00	04	B0	8C	BE
+      // AUTO	  DAY	      P
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x2C;
@@ -300,7 +319,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x8C;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_auto) && (fKey.control == control_day_N)) {
-      //12	24	08	6C	00	04	B0	9E	BE	AUTO	  DAY	      N		      DRL      SW_STATE_Data[0] = 0x24;
+      // 12	24	08	6C	00	04	B0	9E	BE
+      // AUTO	  DAY	      N		      DRL      SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x6C;
@@ -309,9 +329,9 @@ void CheckSwitch(void) {
       SW_STATE_Data[5] = 0xB0;
       SW_STATE_Data[6] = 0x9E;
       SW_STATE_Data[7] = 0xBE;
-    } else if ((fKey.mode == mode_lobeam) &&
-               (fKey.control == control_night_P)) {
-      //13	24	08	33	00	0F	B0	88	BE	LOBEAM	NIGHT	    P	  近燈	            POS
+    } else if ((fKey.mode == mode_lobeam) && (fKey.control == control_night_P)) {
+      // 13	24	08	33	00	0F	B0	88	BE
+      // LOBEAM	NIGHT	    P	  近燈	            POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x33;
@@ -322,7 +342,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_lobeam) &&
                (fKey.control == control_night_N)) {
-      //14	24	08	33	00	0F	B0	88	BE	LOBEAM	NIGHT	    N	  近燈	            POS
+      // 14	24	08	33	00	0F	B0	88	BE
+      // LOBEAM	NIGHT	    N	  近燈	            POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x33;
@@ -332,7 +353,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x88;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_lobeam) && (fKey.control == control_day_P)) {
-      //15	24	08	2B	00	0F	B0	99	BE	LOBEAM	DAY	      P	  近燈	            POS
+      // 15	24	08	2B	00	0F	B0	99	BE
+      // LOBEAM	DAY	      P	  近燈	            POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x2B;
@@ -342,7 +364,8 @@ void CheckSwitch(void) {
       SW_STATE_Data[6] = 0x99;
       SW_STATE_Data[7] = 0xBE;
     } else if ((fKey.mode == mode_lobeam) && (fKey.control == control_day_N)) {
-      //16	24	08	2B	00	0F	B0	99	BE	LOBEAM	DAY	      N	  近燈	            POS
+      // 16	24	08	2B	00	0F	B0	99	BE
+      // LOBEAM	DAY	      N	  近燈	            POS
       SW_STATE_Data[0] = 0x24;
       SW_STATE_Data[1] = 0x08;
       SW_STATE_Data[2] = 0x2B;
@@ -353,7 +376,7 @@ void CheckSwitch(void) {
       SW_STATE_Data[7] = 0xBE;
     }
 
-    if(fKey.hibeam) 
+    if (fKey.hibeam)
       SW_STATE_Data[1] |= 0x80;
     else
       SW_STATE_Data[1] &= ~0x80;
